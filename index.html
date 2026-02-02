@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: #ffffffee;
+        padding: 25px;
+        border-radius: 18px;
+        text-align: center;
+        width: 90%;
+        max-width: 420px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        z-index: 2;
+    }
+
+    h1 { color: #e75480; }
+    p { font-size: 18px; }
+
+    img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+        border-radius: 12px;
+        margin: 15px 0;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+    #yesBtn { background: #ff5c8a; color: white; }
+    #noBtn { background: #ddd; }
+
+    #musicBtn {
+        background: #ffb6c1;
+        margin-top: 10px;
+    }
+
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: red;
+        font-size: 20px;
+        animation: fall linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey <span id="DIVA">DIVA</span> 💕</h1>
+    <p id="question">Will you be my Valentine? 🌹</p>
+
+    <img id="gif" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNm4wMDFpaTV1d2RjYXdsMGNwNTUweHdiaGd5eDFscDVnYjd1NTFvMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HYg79X0Fm3tmwF4Fzz/giphy.gif">
+
+    <div>
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <button id="musicBtn">🔊 Music ON/OFF</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_0f7b9c4c7c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const questions = [
+    "Are you saying no or just teasing me? 🤨",
+    "Are you sure? 😏",
+    "No chocolates? Not even dark ones? 🍫",
+    "What if the rose is extra pretty? 🌹",
+    "Your happiness depends on this 💘",
+    "Are you secretly smiling right now? 😊",
+    "Still trying NO?? 😳",
+    "No movie night? With popcorn? 🍿",
+    "What about silly selfies together? 📸",
+    "Still no? My heart skipped a beat 💓",
+    "Is this a test I’m failing? 😅",
+    "No surprises at all? 🎁",
+    "Are You Sure It's No 😌",
+    "Okay… blink twice if you mean yes 😄"
+];
+
+let count = 0;
+
+const q = document.getElementById("question");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const gif = document.getElementById("gif");
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.onclick = () => {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+};
+
+noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * 50 - 25;
+    const y = Math.random() * 50 - 25;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+noBtn.onclick = () => {
+    q.textContent = questions[count % questions.length];
+    count++;
+};
+
+yesBtn.onclick = () => {
+    q.textContent = "Yayyy! You said YES 💕";
+    gif.src = "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MnE4aXNpc3BtZzQ2OHc3eHNrdnkyZjJvaHpwODg4YnRhd2F1bHZ4NSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/locytmihz2ZvhPBe7U/giphy.gif";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+};
+
+// Heart snowfall
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = Math.random() > 0.5 ? "❤️" : "❄️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
